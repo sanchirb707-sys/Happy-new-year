@@ -1,2 +1,33 @@
 # Happy-new-year
 😊 
+from random import Random
+from pathlib import Path
+import ctypes as ct
+import numpy as np
+
+FPS, LENGTH = 60, 18
+BREAK = 3.50
+CENTER = (540, 514)
+
+def fireworks(t):
+    sky = NightSky(t)
+    sky.city_lights()
+    if t < BREAK:
+        path = ascent(CENTER, BREAK)
+        heat = flame(t / BREAK)
+        sky.fuse(path, t, heat, '|:*·+')
+    else:
+        age = t - BREAK
+        sky.flash(CENTER, age)
+        spread = age * (1 - .27*exp(-age))
+        sky.chrysanthemum(CENTER, spread)
+        for shell in satellites:
+            dt = age - shell.delay
+            if dt < shell.life:
+                sky.bloom(shell, dt)
+            fall = gravity(age, drag=0.29)
+        for branch in willow:
+            if age < branch.life:
+                sky.cascade(branch, age, fall)
+        sky.reflect(sin(2 * pi * t / 3))
+    return sky.expose()
